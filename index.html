@@ -68,24 +68,79 @@
 		</header>
 
 		<main class="wrap">
-			<div
-				class="filter"
-				role="group"
-				aria-label="エディションで絞り込む"
-			>
-				<button type="button" data-filter="all" aria-pressed="true">
-					すべて
-				</button>
-				<button type="button" data-filter="java" aria-pressed="false">
-					Java版
-				</button>
-				<button
-					type="button"
-					data-filter="bedrock"
-					aria-pressed="false"
+			<div class="toolbar">
+				<div
+					class="filter"
+					role="group"
+					aria-label="エディションで絞り込む"
 				>
-					統合版
-				</button>
+					<button type="button" data-filter="all" aria-pressed="true">
+						すべて
+					</button>
+					<button
+						type="button"
+						data-filter="java"
+						aria-pressed="false"
+					>
+						Java版
+					</button>
+					<button
+						type="button"
+						data-filter="bedrock"
+						aria-pressed="false"
+					>
+						統合版
+					</button>
+				</div>
+				<div class="search" role="search">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="11" cy="11" r="8" />
+						<path d="m21 21-4.3-4.3" />
+					</svg>
+					<input
+						id="search"
+						type="search"
+						placeholder="回路を検索"
+						aria-label="回路を検索"
+						autocomplete="off"
+						enterkeyhint="search"
+						spellcheck="false"
+					/>
+					<span
+						class="count"
+						id="searchCount"
+						aria-live="polite"
+						hidden
+					></span>
+					<button
+						type="button"
+						class="clear"
+						id="searchClear"
+						aria-label="検索をクリア"
+						hidden
+					>
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M18 6 6 18" />
+							<path d="m6 6 12 12" />
+						</svg>
+					</button>
+				</div>
 			</div>
 
 			<div class="list" id="list"></div>

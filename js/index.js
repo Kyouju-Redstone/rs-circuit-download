@@ -69,6 +69,11 @@ var EDITIONS = [
 ];
 
 var currentFilter = "all";
+var query = "";
+var currentTerms = [];
+var searchInput = document.getElementById("search");
+var searchClear = document.getElementById("searchClear");
+var searchCount = document.getElementById("searchCount");
 var list = document.getElementById("list");
 var emptyMessage = document.getElementById("empty");
 
@@ -219,7 +224,9 @@ function buildCard(world) {
 
 	/* タイトル + リンクのコピー（アイコンだけのボタン） */
 	var row = el("div", "title-row");
-	row.appendChild(el("h2", "", world.title));
+	var title = el("h2");
+	appendMarked(title, world.title, currentTerms);
+	row.appendChild(title);
 	var copy = el("button", "copy");
 	copy.type = "button";
 	copy.setAttribute("aria-label", "この回路のリンクをコピー");
@@ -230,7 +237,9 @@ function buildCard(world) {
 	});
 	row.appendChild(copy);
 	body.appendChild(row);
-	body.appendChild(el("p", "", world.description));
+	var desc = el("p");
+	appendMarked(desc, world.description, currentTerms);
+	body.appendChild(desc);
 
 	/* 解説動画の切り替え（Java版 / 統合版） */
 	var picker = el("div", "picker");
@@ -292,31 +301,160 @@ function buildCard(world) {
 	return card;
 }
 
+/* ---------- 検索 ---------- */
+/* 全角/半角・大文字/小文字・ひらがな/カタカナの違いを無視して比べられるように、そろえる */
+function fold(text) {
+	return String(text)
+		.normalize("NFKC")
+		.toLowerCase()
+		.replace(/[\u30a1-\u30f6]/g, function (c) {
+			return String.fromCharCode(c.charCodeAt(0) - 0x60);
+		});
+}
+
+/* 空白（全角も）で区切った語。すべての語を含む回路だけが一致する */
+function foldTerms(text) {
+	var terms = fold(text).split(/\s+/);
+	var result = [];
+	for (var i = 0; i < terms.length; i++) {
+		if (terms[i].length > 0) {
+			result.push(terms[i]);
+		}
+	}
+	return result;
+}
+
+/* 検索の対象: 回路名・説明・バージョンだけ */
+function worldText(world) {
+	var parts = [world.title, world.description];
+	for (var key in world.downloads) {
+		if (world.downloads[key].version) {
+			parts.push(world.downloads[key].version);
+		}
+	}
+	return parts.join(" ");
+}
+
+function matchesSearch(world, terms) {
+	if (terms.length === 0) {
+		return true;
+	}
+	if (!world._search) {
+		world._search = fold(worldText(world));
+	}
+	for (var i = 0; i < terms.length; i++) {
+		if (world._search.indexOf(terms[i]) === -1) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/* 一致した部分の位置（[はじめ, おわり] の並び）を返す */
+function markRanges(text, terms) {
+	var folded = fold(text);
+	/* 文字数が変わってしまう文字を含むときは、位置がずれるので印は付けない */
+	if (terms.length === 0 || folded.length !== String(text).length) {
+		return [];
+	}
+	var ranges = [];
+	for (var i = 0; i < terms.length; i++) {
+		var at = folded.indexOf(terms[i]);
+		while (at !== -1) {
+			ranges.push([at, at + terms[i].length]);
+			at = folded.indexOf(terms[i], at + terms[i].length);
+		}
+	}
+	ranges.sort(function (a, b) {
+		return a[0] - b[0];
+	});
+	var merged = [];
+	for (var k = 0; k < ranges.length; k++) {
+		var last = merged[merged.length - 1];
+		if (last && ranges[k][0] <= last[1]) {
+			last[1] = Math.max(last[1], ranges[k][1]);
+		} else {
+			merged.push([ranges[k][0], ranges[k][1]]);
+		}
+	}
+	return merged;
+}
+
+/* 文字を入れる。一致した部分は <mark> で囲む */
+function appendMarked(node, text, terms) {
+	text = String(text || "");
+	var ranges = markRanges(text, terms);
+	if (ranges.length === 0) {
+		node.textContent = text;
+		return;
+	}
+	var pos = 0;
+	for (var i = 0; i < ranges.length; i++) {
+		if (ranges[i][0] > pos) {
+			node.appendChild(
+				document.createTextNode(text.slice(pos, ranges[i][0])),
+			);
+		}
+		var mark = document.createElement("mark");
+		mark.textContent = text.slice(ranges[i][0], ranges[i][1]);
+		node.appendChild(mark);
+		pos = ranges[i][1];
+	}
+	if (pos < text.length) {
+		node.appendChild(document.createTextNode(text.slice(pos)));
+	}
+}
+
+function setQuery(value) {
+	query = value;
+	searchInput.value = value;
+}
+
+/* 検索ボックスの「×」と「○件」 */
+function updateSearchUI(shown) {
+	searchClear.hidden = searchInput.value === "";
+	searchCount.hidden = currentTerms.length === 0;
+	searchCount.textContent = shown + "件";
+}
+
 function render() {
+	currentTerms = foldTerms(query);
 	list.textContent = "";
 	var shown = 0;
 	for (var i = 0; i < WORLDS.length; i++) {
 		var world = WORLDS[i];
-		if (currentFilter === "all" || world.downloads[currentFilter]) {
+		var inEdition =
+			currentFilter === "all" || world.downloads[currentFilter];
+		if (inEdition && matchesSearch(world, currentTerms)) {
 			list.appendChild(buildCard(world));
 			shown++;
 		}
 	}
 	if (shown === 0) {
-		emptyMessage.textContent = "このエディションの回路はまだありません。";
+		emptyMessage.textContent =
+			currentTerms.length > 0
+				? "「" +
+					query.trim() +
+					"」に一致する回路は見つかりませんでした。"
+				: "このエディションの回路はまだありません。";
 	}
 	emptyMessage.hidden = shown > 0;
+	updateSearchUI(shown);
 	applyStats();
 }
 
 var buttons = document.querySelectorAll(".filter button");
 
-function setFilter(value) {
+function setFilterState(value) {
 	currentFilter = value;
 	for (var k = 0; k < buttons.length; k++) {
 		var pressed = buttons[k].getAttribute("data-filter") === value;
 		buttons[k].setAttribute("aria-pressed", pressed ? "true" : "false");
 	}
+}
+
+function setFilter(value) {
+	setFilterState(value);
 	render();
 }
 
@@ -325,6 +463,44 @@ for (var b = 0; b < buttons.length; b++) {
 		setFilter(this.getAttribute("data-filter"));
 	});
 }
+
+/* 入力のたびに少し待ってから絞り込む。Esc で消す、/ で検索ボックスへ移る */
+var searchTimer = null;
+searchInput.addEventListener("input", function () {
+	searchClear.hidden = searchInput.value === "";
+	clearTimeout(searchTimer);
+	searchTimer = setTimeout(function () {
+		if (WORLDS.length === 0) {
+			return;
+		}
+		query = searchInput.value;
+		render();
+	}, 120);
+});
+
+searchInput.addEventListener("keydown", function (event) {
+	if (event.key === "Escape") {
+		setQuery("");
+		render();
+	} else if (event.key === "Enter" && !event.isComposing) {
+		searchInput.blur();
+	}
+});
+
+searchClear.addEventListener("click", function () {
+	setQuery("");
+	render();
+	searchInput.focus();
+});
+
+document.addEventListener("keydown", function (event) {
+	var tag = event.target && event.target.tagName;
+	var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+	if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey) {
+		event.preventDefault();
+		searchInput.focus();
+	}
+});
 
 function copyLink(id, button) {
 	var url = location.href.split("#")[0] + "#" + id;
@@ -364,12 +540,15 @@ function showTarget() {
 		return;
 	}
 	if (currentFilter !== "all" && !world.downloads[currentFilter]) {
-		setFilter("all");
-	} else {
-		render();
+		setFilterState("all");
 	}
+	if (!matchesSearch(world, foldTerms(query))) {
+		setQuery("");
+	}
+	render();
 	var card = document.getElementById(id);
 	if (card) {
+		card.classList.add("pulse");
 		card.scrollIntoView({ block: "center" });
 	}
 }

@@ -188,15 +188,29 @@ header p {
 	display: none;
 }
 
-/* ---------- 絞り込み（スクロールしても上に残るセグメント） ---------- */
+/* ---------- 絞り込み + 検索（広い画面では、スクロールしても上に残る） ---------- */
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 10px;
+	margin: 24px 0 16px;
+	pointer-events: none; /* すき間の部分は、下のカードを押せるようにする */
+}
+.toolbar > * {
+	pointer-events: auto;
+}
+@media (min-width: 560px) {
+	.toolbar {
+		position: sticky;
+		top: calc(env(safe-area-inset-top, 0px) + 10px);
+		z-index: 5;
+	}
+}
 .filter {
-	position: sticky;
-	top: calc(env(safe-area-inset-top, 0px) + 10px);
-	z-index: 5;
 	display: inline-flex;
 	max-width: 100%;
 	gap: 2px;
-	margin: 24px 0 16px;
 	padding: 4px;
 	background: rgba(255, 255, 255, 0.72);
 	border: 1px solid var(--line);
@@ -223,6 +237,96 @@ header p {
 	background: var(--ink);
 	color: #fff;
 	font-weight: 700;
+}
+
+/* 検索ボックス */
+.search {
+	flex: 1 1 200px;
+	min-width: 0;
+	min-height: 46px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 6px 0 14px;
+	background: rgba(255, 255, 255, 0.72);
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.25);
+	-webkit-backdrop-filter: blur(14px) saturate(1.4);
+	backdrop-filter: blur(14px) saturate(1.4);
+	color: var(--muted);
+}
+.search:focus-within {
+	border-color: var(--accent);
+	box-shadow:
+		0 0 0 3px rgba(37, 99, 235, 0.16),
+		0 4px 16px -8px rgba(15, 23, 42, 0.25);
+}
+.search > svg {
+	flex: none;
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+.search input {
+	flex: 1 1 auto;
+	min-width: 0;
+	align-self: stretch;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	outline: none;
+	font: inherit;
+	font-size: 14px;
+	color: var(--ink);
+}
+.search input::placeholder {
+	color: var(--muted);
+	opacity: 0.8;
+}
+.search input::-webkit-search-decoration,
+.search input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+	display: none;
+}
+.search .count {
+	flex: none;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.search .clear {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--chip);
+	color: var(--muted);
+	cursor: pointer;
+}
+.search .clear svg {
+	display: block;
+	width: 14px;
+	height: 14px;
+}
+.search .clear:hover {
+	background: rgba(15, 23, 42, 0.1);
+	color: var(--ink);
+}
+.search .count[hidden],
+.search .clear[hidden] {
+	display: none;
+}
+/* 検索に一致した文字 */
+mark {
+	padding: 0 1px;
+	border-radius: 3px;
+	background: #fff0a3;
+	color: inherit;
 }
 
 /* ---------- カード ---------- */
@@ -720,6 +824,12 @@ footer p {
 	.filter button {
 		padding: 9px 18px;
 	}
+	.search {
+		min-height: 52px;
+	}
+	.search input {
+		font-size: 16px; /* iPhoneで入力時に拡大されないようにする */
+	}
 	.badge {
 		padding: 7px 14px;
 	}
@@ -766,7 +876,7 @@ footer p {
 	.video button:hover::before {
 		transform: scale(1.08);
 	}
-	.card.target {
+	.card.target.pulse {
 		animation: ring 1.2s ease-out 1;
 	}
 }
