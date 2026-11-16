@@ -6,6 +6,7 @@
      ・コメントは書けない
 
    全体の形:  { "channel": { ... }, "worlds": [ ... ] }
+   回路は、回路名（title）の昇順で並べて表示される（config.json の並び順は関係ない）
 
    url が GitHub Releases のファイル（…/releases/latest/download/ファイル名 の形でもよい）なら、ボタンの中に
    ダウンロード数とアップロード日時が、アイコンつきで自動で表示される（設定は不要）。
@@ -299,6 +300,19 @@ function buildCard(world) {
 	body.appendChild(downloads);
 	card.appendChild(body);
 	return card;
+}
+
+/* ---------- 並び順 ---------- */
+/* 回路名の昇順（五十音順など）。数字は大きさで比べる（「回路2」は「回路10」より前）。
+   config.json の並び順は表示に影響しない。同じ名前のものは config.json の順 */
+function sortWorlds(worlds) {
+	var collator = new Intl.Collator("ja", {
+		numeric: true,
+		sensitivity: "base",
+	});
+	return worlds.slice().sort(function (a, b) {
+		return collator.compare(String(a.title || ""), String(b.title || ""));
+	});
 }
 
 /* ---------- 検索 ---------- */
@@ -809,7 +823,7 @@ function loadConfig() {
 			if (!data || !Array.isArray(data.worlds)) {
 				throw new Error('config.json の "worlds" は配列にしてください');
 			}
-			WORLDS = data.worlds;
+			WORLDS = sortWorlds(data.worlds);
 			CHANNEL = data.channel || CHANNEL;
 			applyChannel();
 			render();

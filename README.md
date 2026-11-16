@@ -12,6 +12,7 @@ Java版・統合版の両方に対応し、解説動画をページ内で再生�
 - 回路名・説明・バージョンでの検索（ひらがな / カタカナ、全角 / 半角、大文字 / 小文字の違いを区別しない）
 - Java版 / 統合版での絞り込み
 - GitHub Releases のファイルなら、ダウンロード数とアップロード日時を自動で表示
+- 回路は **回路名の昇順**（五十音順など）で自動的に並びます。`config.json` の並び順は関係ありません
 - 回路ごとの専用リンク（`…/#回路のid`）。YouTube の概要欄などに貼れます
 - スマホ〜PCまで、画面幅に合わせてレイアウトが変わるレスポンシブ対応
 - 回路の追加・修正は `config.json` を編集するだけ（HTML / JS は触らなくてよい）
@@ -67,13 +68,13 @@ https://github.com/ユーザー名/リポジトリ名/releases/download/タグ/�
           "version": "1.21 以降",
           "youtube": "動画のID",
           "contents": ["world"],
-          "url": "https://github.com/ユーザー名/リポジトリ名/releases/download/v1.0/JE_Door.zip"
+          "url": "https://github.com/ユーザー名/リポジトリ名/releases/download/v1.0/farm-java.zip"
         },
         "bedrock": {
           "version": "1.21 以降",
           "youtube": "動画のID",
           "contents": ["world"],
-          "url": "https://github.com/ユーザー名/リポジトリ名/releases/download/v1.0/BE_Door.mcworld"
+          "url": "https://github.com/ユーザー名/リポジトリ名/releases/download/v1.0/farm-bedrock.mcworld"
         }
       }
     }
