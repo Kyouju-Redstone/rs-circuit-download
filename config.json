@@ -50,6 +50,25 @@
 					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/BE_Castle_Gate/CastleGate.mcworld"
 				}
 			}
+		},
+		{
+			"id": "multifloor_elevator",
+			"title": "呼び出し機能・階数指定機能付き 超本格的エレベーター",
+			"description": "",
+			"downloads": {
+				"java": {
+					"version": "1.18.2",
+					"youtube": "v5HqoQgDK1E",
+					"contents": ["world"],
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/JE_Multi-floor_Elevator/MultifloorElevator.zip"
+				},
+				"bedrock": {
+					"version": "",
+					"youtube": "ly-7cSVONEg",
+					"contents": ["world"],
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/BE_Multi-floor_Elevator/MultifloorElevator.mcworld"
+				}
+			}
 		}
 	]
 }
