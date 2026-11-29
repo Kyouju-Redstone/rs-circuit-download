@@ -15,7 +15,7 @@
 					"version": "",
 					"youtube": "EsYRcXytWQM",
 					"contents": ["world"],
-					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/circuit_dl/2x2FireplaceDoor.mcworld"
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/2x2_Fireplace_Door/BE_2x2_Fireplace_Door.mcworld"
 				}
 			}
 		},
@@ -28,7 +28,7 @@
 					"version": "",
 					"youtube": "Vjgd0vNKENk",
 					"contents": ["world"],
-					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/BE_3high_Hidden_Popup_Staircase/3HighHiddenPopupStaircase.mcworld"
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/3high_Hidden_Popup_Staircase/BE_3high_Hidden_Popup_Staircase.mcworld"
 				}
 			}
 		},
@@ -41,13 +41,13 @@
 					"version": "1.20.1",
 					"youtube": "2lvUqbJrYBc",
 					"contents": ["world"],
-					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/JE_Castle_Gate/CastleGate.zip"
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/Castle_Gate/JE_Castle_Gate.zip"
 				},
 				"bedrock": {
 					"version": "",
 					"youtube": "W1h4fbSOpzs",
 					"contents": ["world"],
-					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/BE_Castle_Gate/CastleGate.mcworld"
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/Castle_Gate/BE_Castle_Gate.mcworld"
 				}
 			}
 		},
@@ -60,13 +60,26 @@
 					"version": "1.18.2",
 					"youtube": "v5HqoQgDK1E",
 					"contents": ["world"],
-					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/JE_Multi-floor_Elevator/MultifloorElevator.zip"
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/Multi-floor_Elevator/JE_Multi-floor_Elevator.zip"
 				},
 				"bedrock": {
 					"version": "",
 					"youtube": "ly-7cSVONEg",
 					"contents": ["world"],
-					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/BE_Multi-floor_Elevator/MultifloorElevator.mcworld"
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/Multi-floor_Elevator/BE_Multi-floor_Elevator.mcworld"
+				}
+			}
+		},
+		{
+			"id": "4gt_chorus_fruit_farm",
+			"title": "4gt Chorus Fruit Farm (2.2M items/h)",
+			"description": "Build by Shiroe",
+			"downloads": {
+				"java": {
+					"version": "1.12.2",
+					"youtube": "vQqPftdYNAo",
+					"contents": ["world", "litematica"],
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/4gt_Chorus_Fruit_Farm/4gt_Chorus_Fruit_Farm.zip"
 				}
 			}
 		}
