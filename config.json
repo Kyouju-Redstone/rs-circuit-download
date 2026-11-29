@@ -82,6 +82,19 @@
 					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/4gt_Chorus_Fruit_Farm/4gt_Chorus_Fruit_Farm.zip"
 				}
 			}
+		},
+		{
+			"id": "fastest_3x3_flush_door",
+			"title": "最速3×3隠しピストンドア",
+			"description": "",
+			"downloads": {
+				"java": {
+					"version": "26.2",
+					"youtube": "vPuj3qxjw3I",
+					"contents": ["world"],
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/Fastest_3x3_Flush_Door/Fastest_3x3_Flush_Door.7z"
+				}
+			}
 		}
 	]
 }
