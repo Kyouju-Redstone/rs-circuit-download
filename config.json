@@ -95,6 +95,19 @@
 					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/Fastest_3x3_Flush_Door/Fastest_3x3_Flush_Door.7z"
 				}
 			}
+		},
+		{
+			"id": "fast_3wide_hidden_staircase",
+			"title": "高速 3列隠し階段",
+			"description": "開閉の速度を重視した3列隠し階段です。",
+			"downloads": {
+				"bedrock": {
+					"version": "",
+					"youtube": "hYtRTVeFb2w",
+					"contents": ["world"],
+					"url": "https://github.com/Kyouju-Redstone/rs-circuit-download/releases/download/Fast_3wide_hidden_staircase/BE_Fast_3wide_hidden_staircase.mcworld"
+				}
+			}
 		}
 	]
 }
